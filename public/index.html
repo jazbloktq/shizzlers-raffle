@@ -212,6 +212,48 @@ function celebrate(p, code) {
   chime();
 }
 
+let target = 0, shown = null, retried = 0, closing = false;
+function tick() {
+  if (!S) return;
+  const left = target - Date.now();
+  const secs = Math.max(0, Math.ceil(left / 1000));
+
+  const when = document.getElementById('when');
+  if (when) {
+    if (secs <= 600) when.replaceChildren('Drawing in', h('b', {}, Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0')));
+    else when.textContent = 'Drawn ' + new Date(S.drawAt).toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) + ' (Melbourne time)';
+  }
+
+  // The overlay stays for at least 2.5s after zero, and until the results have arrived.
+  const big = document.getElementById('big');
+  const show = left <= 10000 && (left > -2500 || (!S.drawn && left > -20000));
+  if (show) {
+    big.classList.add('on');
+    if (secs !== shown) {
+      shown = secs;
+      if (secs) tickSound(secs); else drumroll();
+      big.style.backgroundColor = secs > 6 ? '#3a1f9c' : secs > 3 ? '#86228a' : secs ? '#b3263f' : '#1f5c45';
+      if (!secs) big.replaceChildren(h('p', { class: 'pick' }, 'Picking names…'));
+      else {
+        if (!big.querySelector('.num')) big.replaceChildren(h('p', {}, 'Drawing the winners in'), h('span'));
+        big.lastChild.replaceWith(h('span', { class: 'num' }, secs));
+      }
+    }
+  } else if (big.classList.contains('on')) {
+    big.classList.remove('on');
+    shown = null;
+    closing = true;
+    setTimeout(() => {
+      closing = false;
+      const won = myPrize();
+      if (won && !celebrated) { celebrated = true; celebrate(won, S.reward?.code); }
+    }, 600);
+  }
+  // At zero, keep asking until the results arrive.
+  if (!S.drawn && left < -1000 && Date.now() - retried > 3000) { retried = Date.now(); load(); }
+}
+setInterval(tick, 200);
+
 // Sounds are generated here, so there are no audio files. Browsers only allow them after a tap or key press.
 const Audio = window.AudioContext || window.webkitAudioContext;
 let ac = null;
