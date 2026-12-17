@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b2a36">
+<meta name="robots" content="noindex, nofollow">
+<title>Christmas raffle · shizzlers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
+<style>
+:root{--bg:#2b2a36;--ink:#f1edfc;--ink2:#a9a4c2;--card:#3a3847;--gap:16px;--row:180px;--r:30px}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:22px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 24px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;min-height:40px}
+.domain{font-size:14px;font-weight:700;padding-left:6px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.who a{color:var(--ink2);font-weight:500}
+.who a:hover{color:var(--ink)}
+.av{width:30px;height:30px;border-radius:50%;background:#5b30e0;display:grid;place-items:center;font-weight:800;font-size:13px;object-fit:cover;flex:none}
+.adm{background:#5b30e0;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.adm:hover{background:#8059ee}
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(var(--row),auto);gap:var(--gap)}
+.prizes{display:contents}
+.tile{--bg:#e3dbfa;--fg:#26193f;--fg2:rgba(38,25,63,.7);--ib:#fff;--ic:#5a36d6;
+  position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:var(--r);padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.t-purple  {--bg:#5b30e0;--fg:#fff;--fg2:rgba(255,255,255,.78);--ib:rgba(255,255,255,.2);--ic:#fff}
+.t-violet  {--bg:#3a1f9c;--fg:#fff;--fg2:rgba(255,255,255,.74);--ib:rgba(255,255,255,.16);--ic:#d9ccff}
+.t-lavender{--bg:#e6dffb;--fg:#231a4a;--fg2:rgba(35,26,74,.68);--ib:#fff;--ic:#5b30e0}
+.t-lilac   {--bg:#c9b8f5;--fg:#231a4a;--fg2:rgba(35,26,74,.7);--ib:rgba(255,255,255,.6);--ic:#4a24c4}
+.t-mist    {--bg:#fbf9ff;--fg:#231a4a;--fg2:rgba(35,26,74,.66);--ib:#ece6fc;--ic:#5b30e0}
+.t-iris    {--bg:#8059ee;--fg:#fff;--fg2:rgba(255,255,255,.88);--ib:rgba(255,255,255,.22);--ic:#fff}
+
+.brand{grid-column:span 1}
+.word{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1}
+.word i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#cdbdf7;margin-left:3px;vertical-align:top;margin-top:2px}
+.brand p{margin:0;font-size:14px;font-weight:600;color:var(--fg2)}
+.hello{grid-column:span 2;justify-content:center;gap:14px}
+.hello h1{margin:0 0 6px;font-size:clamp(30px,4.2vw,46px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+.hello p{margin:0;font-size:17px;color:var(--fg2);max-width:380px}
+.login{align-self:flex-start;background:var(--fg);color:var(--bg);border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px}
+.tix{grid-column:span 1}
+.tix small{font-size:13.5px;font-weight:600;color:var(--fg2)}
+.tix .n{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dots{display:flex;gap:8px;margin-top:8px}
+.dots b{width:16px;height:16px;border-radius:50%;background:var(--fg)}
+.dots b.used{background:transparent;box-shadow:inset 0 0 0 2.5px var(--fg);opacity:.45}
+.msg{margin-top:8px;font-size:13px;font-weight:600;min-height:18px}
+
+.prize{grid-column:span 2;width:100%;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.prize:last-child:nth-child(odd){grid-column:span 4}
+.prize:not(:disabled):hover{transform:translateY(-4px)}
+.prize:not(:disabled):active{transform:scale(.99)}
+.prize.dim{opacity:.6}
+.prize:disabled{cursor:default}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ico{width:46px;height:46px;border-radius:15px;background:var(--ib);color:var(--ic);display:grid;place-items:center;flex:none}
+.ico svg{width:23px;height:23px}
+.cnt{font-size:13.5px;font-weight:600;color:var(--fg2);padding-top:4px}
+.prize h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.prize p{margin:4px 0 0;font-size:14.5px;color:var(--fg2)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pill{border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:var(--fg);color:var(--bg);display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--ib);color:var(--ic)}
+.pill svg{width:15px;height:15px}
+.win{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.mine{box-shadow:inset 0 0 0 3px var(--fg)}
+.note{margin:18px 0 0;text-align:center;font-size:13px;color:var(--ink2)}
+
+@media (max-width:700px){
+  .wrap{padding:14px 14px 20px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hello{grid-column:span 2;order:3}
+  .prize,.prize:last-child:nth-child(odd){grid-column:span 2}
+  .prizes{order:4}
+}
+@media (prefers-reduced-motion:reduce){.prize{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="domain">christmas.shizzlers.au</span>
+    <div class="who" id="who"></div>
+  </div>
+  <main class="bento" id="app" aria-live="polite"></main>
+  <p class="note">&copy; 2026 shizzlers</p>
+</div>
+
+<script>
+const h = (t, a = {}, ...c) => {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x));
+  return e;
+};
+const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+
+let S = null, busy = false, msg = '';
+
+const avatar = (u, cls = 'av') => u && u.avatar
+  ? h('img', { class: cls, src: u.avatar, alt: '' })
+  : h('span', { class: cls }, ((u && u.name) || '?').charAt(0).toUpperCase());
+
+async function load() {
+  S = await (await fetch('/api/state', { cache: 'no-store' })).json();
+  render();
+}
+function flash(t) { msg = t; render(); setTimeout(() => { msg = ''; render(); }, 4500); }
+
+async function toggle(p) {
+  if (!S.me) { location.href = '/api/login'; return; }
+  if (busy) return;
+  busy = true;
+  const on = !S.mine.includes(p.id);
+  const r = await fetch('/api/enter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prize: p.id, on }) });
+  const j = await r.json().catch(() => ({}));
+  await load();
+  if (j.error) flash(j.error);
+  busy = false;
+}
+
+async function draw() {
+  if (!confirm('Draw winners now? This closes entries and can\'t be redone from the site.')) return;
+  const r = await fetch('/api/draw', { method: 'POST' });
+  const j = await r.json().catch(() => ({}));
+  await load();
+  if (j.error) flash(j.error);
+}
+
+function render() {
+  if (!S) return;
+  const left = 2 - S.mine.length;
+  const who = document.getElementById('who');
+  who.replaceChildren(
+    S.isAdmin && !S.drawn ? h('button', { class: 'adm', onclick: draw }, 'Draw winners') : null,
+    S.me ? [avatar(S.me), h('span', {}, S.me.name), h('a', { href: '/api/logout' }, 'Log out')] : null
+  );
+
+  const hello = h('section', { class: 'tile hello t-lavender' });
+  if (S.drawn) {
+    hello.append(h('div', {}, h('h1', {}, 'Winners are in.'), h('p', {}, 'Check the tiles below. Winners get their prize by DM.')));
+  } else if (S.me) {
+    hello.append(h('div', {}, h('h1', {}, 'Hey, ' + S.me.name + '.'), h('p', {}, 'Spend your 2 tickets on the prizes you want. One ticket per prize, and you can only win one.')));
+  } else {
+    hello.append(h('div', {}, h('h1', {}, 'Christmas raffle.'), h('p', {}, new URLSearchParams(location.search).has('denied') ? "That Discord account isn't on the list. Log in with the account you gave me." : 'Log in with Discord to get your 2 tickets.')),
+      h('a', { class: 'login', href: '/api/login' }, 'Log in with Discord'));
+  }
+
+  const tix = h('div', { class: 'tile tix t-lilac' },
+    h('small', {}, 'Your tickets'),
+    h('div', {},
+      h('div', { class: 'n' }, S.drawn ? 'Closed' : left + ' left'),
+      h('div', { class: 'dots' }, [0, 1].map((i) => h('b', { class: i < S.mine.length ? 'used' : '' }))),
+      h('div', { class: 'msg', role: 'status' }, msg)));
+
+  const prizes = h('div', { class: 'prizes' }, S.prizes.map((p) => {
+    const entered = S.mine.includes(p.id);
+    const w = S.winners[p.id];
+    const youWon = S.drawn && w && S.me && w.id === S.me.id;
+    const dim = !S.drawn && S.me && !entered && left === 0;
+    let foot;
+    if (S.drawn) {
+      foot = h('div', { class: 'win' }, w ? [avatar(w), youWon ? 'You won this!' : w.name] : 'Nobody left to win this');
+    } else {
+      foot = h('span', { class: 'pill' + (entered ? ' on' : ''), html: entered ? TICK + 'Entered' : '' }, entered ? null : 'Use a ticket');
+    }
+    return h('button', { class: 't-' + p.tint + ' tile prize' + (dim ? ' dim' : '') + (youWon ? ' mine' : ''), disabled: S.drawn || dim, onclick: () => toggle(p), 'aria-pressed': entered ? 'true' : 'false' },
+      h('div', { class: 'row' }, h('span', { class: 'ico', html: GIFT }), h('span', { class: 'cnt' }, p.entrants + (p.entrants === 1 ? ' entry' : ' entries'))),
+      h('div', {}, h('h3', {}, p.name), h('p', {}, p.blurb), h('div', { class: 'foot' }, foot)));
+  }));
+
+  document.getElementById('app').replaceChildren(
+    h('div', { class: 'tile brand t-purple' }, h('div', { class: 'word', html: 'shizzlers<i></i>' }), h('p', {}, 'Christmas 2026')),
+    hello, tix, prizes);
+}
+load();
+</script>
+</body>
+</html>
