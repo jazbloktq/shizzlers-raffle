@@ -221,7 +221,7 @@ function tick() {
   const when = document.getElementById('when');
   if (when) {
     if (secs <= 600) when.replaceChildren('Drawing in', h('b', {}, Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0')));
-    else when.textContent = 'Drawn ' + new Date(S.drawAt).toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) + ' (Melbourne time)';
+    else when.textContent = 'Drawn ' + new Date(S.drawAt).toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
   }
 
   // The overlay stays for at least 2.5s after zero, and until the results have arrived.
